@@ -9,13 +9,15 @@ import java.awt.GraphicsEnvironment;
 public class GameFrame extends JFrame {
     private final CardLayout cardLayout;
     private final JPanel container;
+    private JPanel titlePanel;
     private JPanel menuPanel;
     private JPanel gamePanel;
     private JPanel endPanel;
 
-    private static final String MENU_SCREEN = "MENU";
-    private static final String GAME_SCREEN = "GAME";
-    private static final String END_SCREEN = "END";
+    public static final String TITLE_SCREEN = "TITLE";
+    public static final String MENU_SCREEN = "MENU";
+    public static final String GAME_SCREEN = "GAME";
+    public static final String END_SCREEN = "END";
 
     public GameFrame() {
         super("Tides of Manila: A Merchant Quest");
@@ -27,8 +29,10 @@ public class GameFrame extends JFrame {
         setUndecorated(true);
         setResizable(false);
 
+        boolean t = false;
+
         GraphicsDevice device = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-        if(device.isFullScreenSupported())
+        if(t)
             device.setFullScreenWindow(this);
         else {
             setExtendedState(JFrame.MAXIMIZED_BOTH);
@@ -42,12 +46,14 @@ public class GameFrame extends JFrame {
         cardLayout.show(container, screenName);
     }
 
-    public void setScreen(JPanel menu, JPanel game, JPanel end) {
+    public void setScreen(JPanel title, JPanel menu, JPanel game, JPanel end) {
+        titlePanel = title;
         menuPanel = menu;
         gamePanel = game;
         endPanel = end;
 
         container.removeAll();
+        container.add(titlePanel, TITLE_SCREEN);
         container.add(menuPanel, MENU_SCREEN);
         container.add(gamePanel, GAME_SCREEN);
         container.add(endPanel, END_SCREEN);
