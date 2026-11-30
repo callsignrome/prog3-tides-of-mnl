@@ -11,7 +11,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 
 /**
- * This class represent the end summary screen of the game. It displays the merchant's details such as
+ * This class represents the end summary screen of the game. It displays the merchant's details such as
  * their final gold remaining, net profit, and the days/turns that elapsed during the game.
  */
 public class EndPanel extends JPanel {
