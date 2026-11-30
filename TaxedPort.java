@@ -24,7 +24,7 @@ public class TaxedPort extends Port {
      * @param name    name of the port
      */
     public TaxedPort(String name) {
-        this.(name, 2);
+        this(name, 2);
     }
 
     /**
