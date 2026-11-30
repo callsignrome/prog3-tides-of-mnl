@@ -6,13 +6,25 @@ import java.awt.event.ActionListener;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * This class represents the menu screen of the game. It allows the player
+ * to set up the Merchant's details (name, gold, capital), and assign types
+ * to the corresponding Ports (Free, Taxed, Closed) and Goods (Staple, Luxury,
+ * Contraband).
+ */
 public class MenuPanel extends JPanel {
+    /** The CardLayout that runs through the different setup screens. */
     private CardLayout menuScreens;
+    /** The buffered panel that switches between each setup screen. */
     private final JPanel cards;
 
+    /** The text field for inputting the Merchant name. */
     private final JTextField merchantNameField;
+    /** The spinner for inputting the Merchant's starting capital. */
     private final JSpinner startingCapitalSpinner;
+    /** The spinner for inputting the Merchant's target profit. */
     private final JSpinner targetProfitSpinner;
+
 
     private final Map<String, JComboBox<String>> portSelectors = new LinkedHashMap<>();
     private final Map<String, JComboBox<String>> goodSelectors = new LinkedHashMap<>();
