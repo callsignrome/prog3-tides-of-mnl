@@ -1,30 +1,67 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.JSpinner;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.BorderFactory;
+import javax.swing.JScrollPane;
+import javax.swing.SpinnerNumberModel;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.Font;
+import java.awt.FlowLayout;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+/**
+ * This class represents the main game screen at where the player
+ * buys and sells goods, travels to different ports, and has the
+ * option to retire from the game early.
+ */
 public class GamePanel extends JPanel {
+    /** The display label of the Merchant's name. */
     private final JLabel merchantLabel;
+    /** The display label of the Port's name. */
     private final JLabel portLabel;
+    /** The display label of the current day of the game. */
     private final JLabel dayLabel;
+    /** The display label of the current gold amount. */
     private final JLabel goldLabel;
+    /** The display label of the current net profit and its corresponding percantage. */
     private final JLabel profitLabel;
+    /** The display label for the feedback message when an action resolves. */
     private final JLabel statusLabel;
 
+    /** The text area where the Port's market prices are written to. */
     private final JTextArea marketArea;
+    /** The text area where the Merchant's current Vessel's cargo is written to. */
     private final JTextArea cargoArea;
 
+    /** The dropdown box that lets the player choose which good to buy or sell. */
     private final JComboBox<String> goodBox;
+    /** The spinner that lets the player choose how many of a certain good to buy or sell. */
     private final JSpinner quantitySpinner;
+    /** The dropdown box that lets the player choose which Port to travel to. */
     private final JComboBox<String> destinationBox;
 
+    /** The button that resolves the buy action. */
     private final JButton buyButton;
+    /** The button that resolves the sell action. */
     private final JButton sellButton;
+    /** The button that resolves the travel action. */
     private final JButton travelButton;
+    /** The button that resolves that quit action. */
     private final JButton quitButton;
 
+    /**
+     * Creates a GamePanel screen with the corresponding labels of the
+     * game's details, text areas for the port and vessel cargo information,
+     * and the action buttons, dropdowns, and spinners, and packs it into
+     * this component.
+     */
     public GamePanel() {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
@@ -95,6 +132,19 @@ public class GamePanel extends JPanel {
         add(bottom, BorderLayout.SOUTH);
     }
 
+    /**
+     * Refreshes the labels to correspond to the current game state.
+     * @param merchantName      the Merchant's name.
+     * @param portInfo          the Port's name, type, and type description.
+     * @param day               the current day.
+     * @param maxDays           the maximum amount of days the game has.
+     * @param gold              the current amount of gold the Merchant has.
+     * @param profit            the current profit amount in terms of gold.
+     * @param profitPercent     the current profit percentage in terms of the starting capital.
+     * @param marketText        the text containing the current market prices.
+     * @param cargoText         the text contaning the current vessel cargo load.
+     * @param destinations      the List of destinations that can be travelled to.
+     */
     public void updateView(
             String merchantName,
             String portInfo,
@@ -124,34 +174,66 @@ public class GamePanel extends JPanel {
         travelButton.setEnabled(destinationBox.getItemCount() > 0);
     }
 
+    /**
+     * Sets the status message of the status label.
+     * @param message the status message.
+     */
     public void setStatus(String message) {
         statusLabel.setText(message == null || message.isBlank() ? " " : message);
     }
 
+    /**
+     * Gets the selected good from the dropdown box.
+     * @return  the selected good's name.
+     */
     public String getSelectedGood() {
         return (String) goodBox.getSelectedItem();
     }
 
+    /**
+     * Gets the quantity of the good selected from the spinner.
+     * @return  the number of goods selected to be bought or sold.
+     */
     public int getQuantity() {
         return ((Number) quantitySpinner.getValue()).intValue();
     }
 
+    /**
+     * Gets the name of the port that was chosen to be travelled to.
+     * @return  the name of the destination port.
+     */
     public String getDestinationPort() {
         return (String) destinationBox.getSelectedItem();
     }
 
+    /**
+     * Adds an ActionListener to this component's buy button.
+     * @param listener  the ActionListener to be added.
+     */
     public void addBuyListener(ActionListener listener) {
         buyButton.addActionListener(listener);
     }
 
+    /**
+     * Adds an ActionListener to this component's sell button.
+     * @param listener  the ActionListener to be added.
+     */
     public void addSellListener(ActionListener listener) {
         sellButton.addActionListener(listener);
     }
 
+    /**
+     * Adds an ActionListener to this component's travel button.
+     * @param listener  the ActionListener to be added.
+     */
     public void addTravelListener(ActionListener listener) {
         travelButton.addActionListener(listener);
     }
 
+    /**
+     * Adds an ActionListener to this component's quit button.
+     * @param listener  the ActionListener to be added.
+     */
     public void addQuitListener(ActionListener listener) {
         quitButton.addActionListener(listener);
     }

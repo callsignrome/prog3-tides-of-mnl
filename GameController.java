@@ -7,19 +7,39 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * This class represents the controller of both the main game logic
+ * and the display of the game.
+ */
 public class GameController {
-
+    /** The array of Port names in order. */
     private static final String[] PORT_ORDER = {"Tondo", "Manila", "Pandakan", "Sapa"};
+    /** The array of Good names in order. */
     private static final String[] GOOD_ORDER = {"Coconut", "Rice", "Silk", "Gun"};
 
+    /** The main frame window of the game. */
     private final GameFrame frame;
+    /** The title panel screen. */
     private final TitlePanel titlePanel;
+    /** The menu panel screen. */
     private final MenuPanel menuPanel;
+    /** The game panel screen. */
     private final GamePanel gamePanel;
+    /** The end panel screen. */
     private final EndPanel endPanel;
 
+    /** The object containing the core game logic. */
     private Game game;
 
+    /**
+     * Creates a GameController with a GameFrame and its corresponding panels and
+     * sets up the panels' ActionListeners.
+     * @param frame
+     * @param titlePanel
+     * @param menuPanel
+     * @param gamePanel
+     * @param endPanel
+     */
     public GameController(
             GameFrame frame,
             TitlePanel titlePanel,
@@ -36,6 +56,10 @@ public class GameController {
         setupListeners();
     }
 
+    /**
+     * Sets up the ActionListeners of each panel and assigns the corresponding
+     * event.
+     */
     private void setupListeners() {
         titlePanel.addStartListener(e -> frame.displayScreen(GameFrame.MENU_SCREEN));
         titlePanel.addQuitListener(e -> System.exit(0));
@@ -51,6 +75,10 @@ public class GameController {
         endPanel.addQuitListener(e -> System.exit(0));
     }
 
+    /**
+     * Starts a new game with the information inputted in the menu panel screen and
+     * creates a Game using it.
+     */
     private void startNewGame() {
         String name = menuPanel.getMerchantName();
         if (name.isEmpty()) {
@@ -79,6 +107,10 @@ public class GameController {
         frame.displayScreen(GameFrame.GAME_SCREEN);
     }
 
+    /**
+     * Handles the buying of goods by receiving the selected good and quantity from the panel
+     * and attempts to resolve the action through Game.
+     */
     private void handleBuy() {
         if (game == null) {
             return;
@@ -101,6 +133,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Handles the selling of goods by receiving the selected good and quantity from the panel
+     * and attempts to resolve the action through Game.
+     */
     private void handleSell() {
         if (game == null) {
             return;
@@ -126,6 +162,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Handles the traveling to ports by receiving the selected good and quantity from the panel
+     * and attempts to resolve the action through Game.
+     */
     private void handleTravel() {
         if (game == null) {
             return;
@@ -143,6 +183,10 @@ public class GameController {
         }
     }
 
+    /**
+     * Finishes the game by sending the summary details from Game to EndPanel and switches
+     * the frame's screen to it.
+     */
     private void finishGame() {
         if (game == null) {
             frame.displayScreen(GameFrame.END_SCREEN);
@@ -164,6 +208,10 @@ public class GameController {
         frame.displayScreen(GameFrame.END_SCREEN);
     }
 
+    /**
+     * Receives the current game state details from Game and updates the panels.
+     * @param statusMessage the status message of the current game state, if any.
+     */
     private void refreshGameView(String statusMessage) {
         Merchant merchant = game.getMerchant();
         Port currentPort = merchant.getCurrentPort();
@@ -190,6 +238,12 @@ public class GameController {
         gamePanel.setStatus(statusMessage);
     }
 
+    /**
+     * Formats the market prices from the current port and builds a string
+     * with the Goods and corresponding market prices.
+     * @param port  the current Port to read from.
+     * @return  the formatted text of the Good's market prices.
+     */
     private String formatMarketText(Port port) {
         StringBuilder sb = new StringBuilder();
         for (Good good : game.getGoods()) {
@@ -200,6 +254,12 @@ public class GameController {
         return sb.toString();
     }
 
+    /**
+     * Formats the cargo's information in the Vessel and builds a string
+     * with the Goods and corresponding ages.
+     * @param vessel  the current Vessel to read from.
+     * @return  the formatted text of the Vessel's cargo information.
+     */
     private String formatCargoText(Vessel vessel) {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("Hold: %d / %d (Free: %d)%n%n",
@@ -214,6 +274,11 @@ public class GameController {
         return sb.toString();
     }
 
+    /**
+     * Searches for a Good in the Game object.
+     * @param name the name of the Good to be searched.
+     * @return the found Good, null if not found.
+     */
     private Good searchGood(String name) {
         if (name == null) {
             return null;
@@ -226,6 +291,11 @@ public class GameController {
         return null;
     }
 
+    /**
+     * Searches for a Port in the Game object.
+     * @param name the name of the Port to be searched.
+     * @return the found Port, null if not found.
+     */
     private Port searchPort(String name) {
         if (name == null) {
             return null;
