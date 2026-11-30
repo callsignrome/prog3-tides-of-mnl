@@ -1,7 +1,18 @@
 package gui;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.JSpinner;
+import javax.swing.JComboBox;
+import javax.swing.JButton;
+import javax.swing.BorderFactory;
+import javax.swing.SpinnerNumberModel;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionListener;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -25,20 +36,34 @@ public class MenuPanel extends JPanel {
     /** The spinner for inputting the Merchant's target profit. */
     private final JSpinner targetProfitSpinner;
 
-
+    /** The Map associating each port name with its port-type selector dropdown. */
     private final Map<String, JComboBox<String>> portSelectors = new LinkedHashMap<>();
+    /** Map associating each good name with its good-type selector dropdown. */
     private final Map<String, JComboBox<String>> goodSelectors = new LinkedHashMap<>();
 
+    /** The button that will make the screen return to the previous setup screen. */
     private final JButton backButton;
+    /** The button that will make the screen proceed to the next setup screen. */
     private final JButton nextButton;
+    /** The button that will finalize the assignments and start the game at Day 0.*/
     private final JButton startButton;
+    /** The label for displaying any feedback message from the system. */
     private final JLabel statusLabel;
 
+    /** The step number indicating which part of the setup the menu is in. */
     private int step = 0;
+    /** The array of step names of the menu setup process. */
     private final String[] stepNames = {"MERCHANT", "PORTS", "GOODS"};
+    /** The array of Port names. */
     private final String[] ports = {"Tondo", "Manila", "Pandakan", "Sapa"};
+    /** The array of Good names. */
     private final String[] goods = {"Coconut", "Rice", "Silk", "Gun"};
 
+    /**
+     * Creates a MenuPanel that starts at Merchant details step. Adds the
+     * corresponding cards for the Port-assignment and Good-assignment steps,
+     * the buttons and status label and packs it into this component.
+     */
     public MenuPanel() {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
@@ -131,6 +156,9 @@ public class MenuPanel extends JPanel {
         nextStep();
     }
 
+    /**
+     * Switches the screen to the next step of the menu setup process.
+     */
     private void nextStep() {
         statusLabel.setText(" ");
         menuScreens.show(cards, stepNames[step]);
@@ -139,37 +167,63 @@ public class MenuPanel extends JPanel {
         startButton.setVisible(step == stepNames.length - 1);
     }
 
+    /**
+     * Gets the Merchant name entered into the text field.
+     * @return  the Merchant name.
+     */
     public String getMerchantName() {
         return merchantNameField.getText().trim();
     }
 
+    /**
+     * Gets the starting capital chosen from the dropdown or entered into the text field.
+     * @return  the starting capital.
+     */
     public int getStartingCapital() {
         return ((Number) startingCapitalSpinner.getValue()).intValue();
     }
 
+    /**
+     * Gets the target profit chosen from the dropdown or entered into the text field.
+     * @return  the target profit.
+     */
     public double getTargetProfitPercent() {
         return ((Number) targetProfitSpinner.getValue()).doubleValue();
     }
 
+    /**
+     * Gets the map that has the port name and its corresponding port type that was selected by the player.
+     * @return
+     */
     public Map<String, String> getSelectedPortTypes() {
         Map<String, String> map = new LinkedHashMap<>();
         portSelectors.forEach((k, v) -> map.put(k, (String) v.getSelectedItem()));
         return map;
     }
 
+    /**
+     * Gets the map that has the good name and its corresponding good type that was selected by the player.
+     * @return
+     */
     public Map<String, String> getSelectedGoodTypes() {
         Map<String, String> map = new LinkedHashMap<>();
         goodSelectors.forEach((k, v) -> map.put(k, (String) v.getSelectedItem()));
         return map;
     }
 
+    /**
+     * Adds an ActionListener to this component's start button.
+     * @param listener  the ActionListener to be added.
+     */
     public void addStartListener(ActionListener listener) {
         startButton.addActionListener(listener);
     }
 
+    /**
+     * Gets the status label of this component.
+     * @return  the status label.
+     */
     public JLabel getStatusLabel() {
         return statusLabel;
     }
-
-
 }
