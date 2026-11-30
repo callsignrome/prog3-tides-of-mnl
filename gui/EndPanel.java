@@ -4,15 +4,31 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/**
+ * This class represent the end summary screen of the game. It displays the merchant's details such as
+ * their final gold remaining, net profit, and the days/turns that elapsed during the game.
+ */
 public class EndPanel extends JPanel {
+    /** The display label to indicate how the game finished. */
     private final JLabel outcomeLabel;
+    /** The display label for the Merchant's name. */
     private final JLabel merchantLabel;
+    /** The display label for how many days/turns the game lasted. */
     private final JLabel daysLabel;
+    /** The display label for how much gold the Merchant has left when the game finished. */
     private final JLabel finalGoldLabel;
+    /** The display label for how much the Merchant profited during the game. */
     private final JLabel profitLabel;
+    /** The button to press in order to play again. */
     private final JButton playAgainButton;
+    /** The button to press in order to exit the game. */
     private final JButton quitButton;
 
+    /**
+     * Creates an EndPanel with the corresponding game summary details
+     * (Merchant name, days, final gold, net profit), the needed buttons, and
+     * packs it into this.
+     */
     public EndPanel() {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
@@ -44,6 +60,17 @@ public class EndPanel extends JPanel {
         add(buttonBar, BorderLayout.SOUTH);
     }
 
+    /**
+     * Sets the summary details of the game to this.
+     *
+     * @param outcome       the outcome message of how the game finished.
+     * @param merchantName  the Merchant's name.
+     * @param daysElapsed   the number of days the game lasted.
+     * @param maxDays       the maximum number of days the game permits.
+     * @param finalGold     the amount of gold the Merchant finished the game with.
+     * @param profit        the net profit the Merchant accumulated during the game.
+     * @param profitPercent the net profit the Merchant accumulated during the game relative to its capital.
+     */
     public void setSummary(
             String outcome,
             String merchantName,
@@ -60,10 +87,20 @@ public class EndPanel extends JPanel {
         profitLabel.setText(String.format("Net Profit: %d (%.2f%%)", profit, profitPercent));
     }
 
+    /**
+     * Adds an ActionListener to this component's start button.
+     *
+     * @param listener  the ActionListener to be added.
+     */
     public void addPlayAgainListener(ActionListener listener) {
         playAgainButton.addActionListener(listener);
     }
 
+    /**
+     * Adds an ActionListener to this component's quit button.
+     *
+     * @param listener  the ActionListener to be added.
+     */
     public void addQuitListener(ActionListener listener) {
         quitButton.addActionListener(listener);
     }
