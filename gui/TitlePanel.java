@@ -2,16 +2,15 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class TitlePanel extends JPanel{
-    private final GameFrame gameFrame;
     private JButton startButton;
     private JButton quitButton;
     private JLabel title;
 
     public TitlePanel(GameFrame gameFrame) {
         super(new BorderLayout(12, 12));
-        this.gameFrame = gameFrame;
         setBorder(BorderFactory.createEmptyBorder(24, 36, 24, 36));
 
         startButton = new JButton("Start");
@@ -33,7 +32,6 @@ public class TitlePanel extends JPanel{
         quitButton.setPreferredSize(buttonSize);
         quitButton.setMinimumSize(buttonSize);
         quitButton.setMaximumSize(buttonSize);
-        addActionListeners();
 
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
@@ -56,11 +54,11 @@ public class TitlePanel extends JPanel{
         add(leftWrapper, BorderLayout.WEST);
     }
 
-    public void addActionListeners() {
-        startButton.addActionListener(e -> {
-            gameFrame.displayScreen(GameFrame.MENU_SCREEN);
-        });
-        quitButton.addActionListener(e -> System.exit(0));
+    public void addStartListener(ActionListener listener) {
+        startButton.addActionListener(listener);
     }
 
+    public void addQuitListener(ActionListener listener) {
+        quitButton.addActionListener(listener);
+    }
 }
