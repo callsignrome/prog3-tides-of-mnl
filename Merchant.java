@@ -40,7 +40,7 @@ public class Merchant {
     /**
      * Deducts gold only if the merchant can afford it.
      * Pre-requisite: this Merchant has been initialized
-     * Expected: the gold amount should decrease by 1, if the amount is less than 0 or exceeds gold, throws the InsufficientFundsException and leaves the gold is unchanged.
+     * Expected: the gold amount should decrease by given amount, if the amount is less than 0 or exceeds gold, throws the InsufficientFundsException and leaves the gold is unchanged.
      * 
      * @param amount         gold to spend
      * @throws InsufficientFundsException if amount is negative or exceeds current gold
