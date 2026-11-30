@@ -8,8 +8,10 @@ public abstract class Port {
     private final String name;
     /** The goods the port offers for trade */
     private final Good[] goods;
-    /** The inclusive price bounds that corresponds to each good in the slot */
-    private final PriceBounds[] priceBounds;
+    /** Lower price bound of the good in the slot */
+    private final int[] minPrices;
+    /** Upper price bound of the good in the slot */
+    private final int[] maxPrices;
     /** Price of the good in the slot for the current visit (-1 if there is none yet) */
     private final int[] prices;
     /** Number of the slots that are in use */
@@ -25,7 +27,8 @@ public abstract class Port {
     public Port(String name) {
         this.name = name;
         this.goods = new Good[4];
-        this.priceBounds = new PriceBounds[4];
+        this.minPrices = new int[4];
+        this.maxPrices = new int[4];
         this.prices = new int[4];
         this.count = 0;
     }
@@ -37,11 +40,9 @@ public abstract class Port {
      * @return the slot number (-1 if the port does not trade said good)
      */
     private int indexOf(Good good) {
-        for (int i = 0; i < count; i++) {
-            if (goods[i].equals(good)) {
+        for (int i = 0; i < count; i++)
+            if (goods[i].equals(good))
                 return i;
-            }
-        }
         return -1;
     }
 
@@ -55,10 +56,10 @@ public abstract class Port {
     }
 
     /**
-     * Sets the inclusive price bounds of a good. If the min is larger than the max, the two bounds are swapped so that 
+     * Sets the range of a good. If the min is larger than the max, the two bounds are swapped so that 
      * the range is always min to max. If there is a fifth different good given, it is ignored since a port trades at most 4 goods.
      * Pre-requisite: the good must be non-null; the min and max should be positive integers.
-     * Expected: stores the goods' PriceBounds if the capacity allows such.
+     * Expected: stores the goods and using its normalized min max range if the capacity allows such.
      * 
      * @param good         the good
      * @param min          the lower bound of the price
@@ -70,13 +71,13 @@ public abstract class Port {
             if (count >= goods.length) {
                 return;
             }
-            goods[count] = good;
-            priceBounds[count] = new PriceBounds(min, max);
-            prices[count] = -1;
+            i = count;
+            goods[i] = good;
+            prices[i] = -1;
             count++;
-        } else {
-            priceBounds[i].setBounds(min, max);
         }
+        minPrices[i] = Math.min(min, max);
+        maxPrices[i] = Math.max(min, max);
     }
 
     /**
@@ -87,7 +88,10 @@ public abstract class Port {
      */   
     public void generatePrices() {
         for (int i = 0; i < count; i++) {
-            prices[i] = priceBounds[i].rollPrice();
+            int min = minPrices[i];
+            int max = maxPrices[i];
+            
+            prices[i] = min + (int) (Math.random() * ((max - min) + 1));
         }
     }
 
