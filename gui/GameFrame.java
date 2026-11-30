@@ -29,10 +29,8 @@ public class GameFrame extends JFrame {
         setUndecorated(true);
         setResizable(false);
 
-        boolean t = false;
-
         GraphicsDevice device = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-        if(t)
+        if(device.isFullScreenSupported())
             device.setFullScreenWindow(this);
         else {
             setExtendedState(JFrame.MAXIMIZED_BOTH);
