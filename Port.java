@@ -135,7 +135,7 @@ public abstract class Port {
      * @return total gold earned
      * @throws TradeException if the port refuses the sale
      */
-    public abstract settleSell(Good good, int qty, int agedUnitPrice, int day) throws TradeException;
+    public abstract int settleSell(Good good, int qty, int agedUnitPrice, int day) throws TradeException;
 
     /**
      * Returns a short description of the current port's type and rules.

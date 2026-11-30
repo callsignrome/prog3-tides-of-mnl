@@ -116,7 +116,7 @@ public class Game {
         else if ("Contraband".equalsIgnoreCase(type)) {
             return new ContrabandGood(name, contrabandRate);
         }
-        return new StapleGood(name)
+        return new StapleGood(name);
     }
 
     /**
@@ -136,7 +136,7 @@ public class Game {
         else if ("Closed".equalsIgnoreCase(type)) {
             return new ClosedPort(name);
         }
-        return new FreePort(name)
+        return new FreePort(name);
     }
 
     /**
@@ -147,9 +147,9 @@ public class Game {
      *           the dest generates new prices; otherwise throws TradeException and state is unchanged.
      *
      * @param dest        the destination port
-     * @return TradeException if either the game is already over, the dest is null, the dest is not in the game, or the dest is the merchant's current docked port
+     * @throws TradeException if either the game is already over, the dest is null, the dest is not in the game, or the dest is the merchant's current docked port
      */
-    public void travel(Port dest) {
+    public void travel(Port dest) throws TradeException {
         if (isGameOver()) {
             throw new InvalidTransactionException("The game is already over.");
         }

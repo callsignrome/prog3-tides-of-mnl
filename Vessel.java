@@ -73,7 +73,7 @@ public class Vessel {
      * @return turns held (0 if none was carried)
      */
     public int getTurnsHeld(Good good) {
-        int i = indexO(good);
+        int i = indexOf(good);
         if (i == -1 || quantities[i] == 0) {
             return 0;
         }
@@ -113,7 +113,7 @@ public class Vessel {
      */
     public void ageCargo() {
         for (int i = 0; i < count; i++) {
-            if (quantites[i] > 0) {
+            if (quantities[i] > 0) {
                 turnsHeld[i]++;
             }
         }

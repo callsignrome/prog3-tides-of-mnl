@@ -3,7 +3,7 @@
  */
 public class InvalidTransactionException extends TradeException {
     /**
-     * Constructs an InsufficientTransactionException with the given error message.
+     * Constructs an InvalidTransactionException with the given error message.
      *
      * @param message    explanation of why the transaction did not go through.
      */
