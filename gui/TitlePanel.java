@@ -9,7 +9,7 @@ public class TitlePanel extends JPanel{
     private JButton quitButton;
     private JLabel title;
 
-    public TitlePanel(GameFrame gameFrame) {
+    public TitlePanel() {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(24, 36, 24, 36));
 
