@@ -2,9 +2,9 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class EndPanel extends JPanel {
-    private final GameFrame gameFrame;
     private final JLabel outcomeLabel;
     private final JLabel merchantLabel;
     private final JLabel daysLabel;
@@ -13,8 +13,7 @@ public class EndPanel extends JPanel {
     private final JButton playAgainButton;
     private final JButton quitButton;
 
-    public EndPanel(GameFrame g) {
-        gameFrame = g;
+    public EndPanel() {
         super(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(20, 24, 20, 24));
 
@@ -38,7 +37,6 @@ public class EndPanel extends JPanel {
 
         playAgainButton = new JButton("Play Again");
         quitButton = new JButton("Quit");
-        addActionListeners();
 
         JPanel buttonBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         buttonBar.add(playAgainButton);
@@ -62,10 +60,11 @@ public class EndPanel extends JPanel {
         profitLabel.setText(String.format("Net Profit: %d (%.2f%%)", profit, profitPercent));
     }
 
-    public void addActionListeners() {
-        playAgainButton.addActionListener(e -> {
-            gameFrame.displayScreen(GameFrame.TITLE_SCREEN);
-        });
-        quitButton.addActionListener(e -> System.exit(0));
+    public void addPlayAgainListener(ActionListener listener) {
+        playAgainButton.addActionListener(listener);
+    }
+
+    public void addQuitListener(ActionListener listener) {
+        quitButton.addActionListener(listener);
     }
 }
