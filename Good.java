@@ -55,7 +55,7 @@ public abstract class Good {
             return false;
         }
         Good other = (Good) obj;
-        return name.equals(other.name);
+        return name.equalsIgnoreCase(other.name);
     }
 
     @Override
