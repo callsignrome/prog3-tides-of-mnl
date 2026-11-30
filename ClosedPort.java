@@ -10,6 +10,12 @@ public class ClosedPort extends Port {
 
     /**
      * Validates the opening condition but throws a descriptive exception if refused. 
+     * Pre-requisite: the good is non-null and the day is greater than or equal to 0
+     * Expected: code runs as normal when trade is allowed, otherwise throws InvalidTransactionException
+     *
+     * @param good        the good being traded
+     * @param day         the current game day
+     * @throws TradeException if the Good is a Gun or if the port is still closed. 
      */
     private void verifyOpen(Good good, int day) throws TradeException {
         if (good.getName().equalsIgnoreCase("Gun")) {
