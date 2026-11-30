@@ -116,7 +116,7 @@ public class Game {
         else if ("Contraband".equalsIgnoreCase(type)) {
             return new ContrabandGood(name, contrabandRate);
         }
-        return new StapleGood(name)
+        return new StapleGood(name);
     }
 
     /**
@@ -136,7 +136,7 @@ public class Game {
         else if ("Closed".equalsIgnoreCase(type)) {
             return new ClosedPort(name);
         }
-        return new FreePort(name)
+        return new FreePort(name);
     }
 
     /**
