@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 public class TitlePanel extends JPanel{
-    private GameFrame gameFrame;
+    private final GameFrame gameFrame;
     private JButton startButton;
     private JButton quitButton;
     private JLabel title;
