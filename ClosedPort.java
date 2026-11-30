@@ -62,13 +62,10 @@ public class ClosedPort extends Port {
      * @return true if trade is allowed, false if otherwise
      */
     public boolean checkOpenCondition(Good good, int day) {
-        if (day > OPEN_AFTER_DAY) {
-            openPort();
-        }
         if (good.getName().equalsIgnoreCase("Gun")) {
             return false;
         }
-        return !isClosed;
+        return day > OPEN_AFTER_DAY;
     }
 
     @Override
