@@ -2,6 +2,7 @@ package gui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -149,4 +150,14 @@ public class MenuPanel extends JPanel {
         goodSelectors.forEach((k, v) -> map.put(k, (String) v.getSelectedItem()));
         return map;
     }
+
+    public void addStartListener(ActionListener listener) {
+        startButton.addActionListener(listener);
+    }
+
+    public JLabel getStatusLabel() {
+        return statusLabel;
+    }
+
+
 }
