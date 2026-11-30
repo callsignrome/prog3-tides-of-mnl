@@ -192,7 +192,7 @@ public class Game {
         } else {
             result = "You decided to retire from trading";
         }
-        return result + String.format("%nFinal gold: %d | Profit: %d (%.2f%%) | Turns used: %d",
+        return result + String.format("%nFinal gold: %d | Profit: %d (%.2f%%) | Turns used: %d/%d",
                 merchant.getGold(), merchant.getProfit(), merchant.getProfitPercent(), day, MAX_TURNS);
     }
 
