@@ -193,7 +193,7 @@ public class MenuPanel extends JPanel {
 
     /**
      * Gets the map that has the port name and its corresponding port type that was selected by the player.
-     * @return
+     * @return the map of the port name string key and port type value.
      */
     public Map<String, String> getSelectedPortTypes() {
         Map<String, String> map = new LinkedHashMap<>();
@@ -203,7 +203,7 @@ public class MenuPanel extends JPanel {
 
     /**
      * Gets the map that has the good name and its corresponding good type that was selected by the player.
-     * @return
+     * @return the map of the good name string key and good type value.
      */
     public Map<String, String> getSelectedGoodTypes() {
         Map<String, String> map = new LinkedHashMap<>();
