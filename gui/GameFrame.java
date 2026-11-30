@@ -58,16 +58,4 @@ public class GameFrame extends JFrame {
         container.revalidate();
         container.repaint();
     }
-
-    public JPanel getMenuPanel() {
-        return menuPanel;
-    }
-
-    public JPanel getGamePanel() {
-        return gamePanel;
-    }
-
-    public JPanel getEndPanel() {
-        return endPanel;
-    }
 }
