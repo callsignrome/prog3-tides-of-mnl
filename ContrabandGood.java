@@ -45,6 +45,6 @@ public class ContrabandGood extends Good {
 
     @Override
     public String getTypeName() {
-        return "Contraband (+" + ratePercent + "%/turn";
+        return "Contraband (+" + ratePercent + "%/turn)";
     }
 }
